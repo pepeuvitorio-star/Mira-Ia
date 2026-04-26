@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira IA - Sua IA Brasileira do FutCraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo: #7c3aed;
+    --roxo-escuro: #4c1d95;
+    --roxo-claro: #a855f7;
+    --rosa: #ec4899;
+    --amarelo: #fbbf24;
+    --branco: #f8fafc;
+    --fundo: #0a0010;
+    --fundo2: #120020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--fundo);
+    color: var(--branco);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* PARTÍCULAS */
+  .particulas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particula {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--roxo-claro);
+    border-radius: 50%;
+    animation: flutuar linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes flutuar {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-10px) rotate(720deg); opacity: 0; }
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 0, 16, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--roxo-claro), var(--rosa));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+
+  nav a {
+    color: rgba(248, 250, 252, 0.7);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    font-size: 0.9rem;
+  }
+
+  nav a:hover { color: var(--roxo-claro); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .hero-texto {
+    flex: 1;
+    animation: slideLeft 1s ease-out;
+  }
+
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(124, 58, 237, 0.2);
+    border: 1px solid var(--roxo);
+    color: var(--roxo-claro);
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo span {
+    background: linear-gradient(135deg, var(--roxo-claro), var(--rosa), var(--amarelo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(248, 250, 252, 0.7);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+
+  .botoes {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--roxo), var(--rosa));
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(124, 58, 237, 0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--roxo-claro);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 2px solid var(--roxo);
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(124, 58, 237, 0.1);
+    transform: translateY(-3px);
+  }
+
+  /* IMAGEM MIRA */
+  .hero-imagem {
+    flex: 0 0 380px;
+    position: relative;
+    animation: slideRight 1s ease-out;
+  }
+
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .mira-card {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 2px solid rgba(124, 58, 237, 0.5);
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.3), 0 0 120px rgba(236, 72, 153, 0.1);
+  }
+
+  .mira-card img {
+    width: 100%;
+    display: block;
+    filter: saturate(1.2);
+  }
+
+  .mira-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(10, 0, 16, 0.8));
+    z-index: 1;
+  }
+
+  .mira-status {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(10, 0, 16, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 1.2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulsar 2s infinite;
+  }
+
+  @keyframes pulsar {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  }
+
+  .status-texto {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--branco);
+  }
+
+  .status-sub {
+    font-size: 0.75rem;
+    color: rgba(248, 250, 252, 0.5);
+  }
+
+  /* GLOWS */
+  .glow1 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent);
+    top: -100px; left: -100px;
+    pointer-events: none;
+  }
+
+  .glow2 {
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.15), transparent);
+    bottom: -50px; right: -50px;
+    pointer-events: none;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--roxo-claro), var(--rosa));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(248, 250, 252, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* SEÇÕES */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+  }
+
+  .section-titulo {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-titulo span {
+    background: linear-gradient(135deg, var(--roxo-claro), var(--rosa));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* FEATURES */
+  .features {
+    background: var(--fundo2);
+    border-top: 1px solid rgba(124, 58, 237, 0.2);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--roxo);
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .feature-titulo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    color: var(--roxo-claro);
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    color: rgba(248, 250, 252, 0.6);
+    line-height: 1.7;
+  }
+
+  /* PREMIUM */
+  .premium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .premium-card {
+    background: rgba(124, 58, 237, 0.05);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 25px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .premium-card.destaque {
+    border-color: var(--rosa);
+    background: rgba(236, 72, 153, 0.05);
+    box-shadow: 0 0 40px rgba(236, 72, 153, 0.15);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .premium-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--rosa), var(--roxo));
+    color: white;
+    padding: 0.3rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .premium-nome {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .premium-preco {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--roxo-claro), var(--rosa));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 1rem 0;
+  }
+
+  .premium-preco span {
+    font-size: 1rem;
+    background: none;
+    -webkit-text-fill-color: rgba(248, 250, 252, 0.5);
+  }
+
+  .premium-lista {
+    list-style: none;
+    text-align: left;
+    margin: 1.5rem 0;
+  }
+
+  .premium-lista li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: rgba(248, 250, 252, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .premium-lista li::before {
+    content: '✓';
+    color: var(--roxo-claro);
+    font-weight: 900;
+  }
+
+  /* ADD BOT */
+  .add-bot {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.1));
+    border-top: 1px solid rgba(124, 58, 237, 0.2);
+    text-align: center;
+  }
+
+  .add-bot-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .add-bot h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .add-bot p {
+    color: rgba(248, 250, 252, 0.6);
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--fundo2);
+    border-top: 1px solid rgba(124, 58, 237, 0.2);
+    padding: 2rem;
+    text-align: center;
+    color: rgba(248, 250, 252, 0.4);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span {
+    color: var(--roxo-claro);
+  }
+
+  /* RESPONSIVO */
+  @media (max-width: 768px) {
+    .hero-content {
+      flex-direction: column-reverse;
+      text-align: center;
+      gap: 2rem;
+    }
+
+    .hero-imagem {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .botoes {
+      justify-content: center;
+    }
+
+    .stats {
+      justify-content: center;
+    }
+
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTÍCULAS -->
+<div class="particulas" id="particulas"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MIRA IA</div>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#funcoes">Funções</a>
+    <a href="#premium">Premium</a>
+    <a href="#adicionar">Adicionar</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="sobre">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="hero-content">
+    <div class="hero-texto">
+      <div class="badge">🇧🇷 IA Brasileira</div>
+      <h1 class="hero-titulo">
+        Olá! Eu sou a
+        <span>Mira IA</span>
+      </h1>
+      <p class="hero-desc">
+        Sua assistente virtual brasileira especialista em futebol ⚽ e Minecraft 🏗️. 
+        Criada para o FutCraft, mas disponível em qualquer servidor do Discord!
+      </p>
+      <div class="botoes">
+        <a href="https://discord.com/oauth2/authorize?client_id=1497755923371004034&permissions=8&integration_type=0&scope=bot" class="btn-primary" target="_blank">
+          ➕ Adicionar ao Servidor
+        </a>
+        <a href="#funcoes" class="btn-secondary">
+          📖 Ver Funções
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Online</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Servidores</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">🇧🇷</div>
+          <div class="stat-label">Português</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-imagem">
+      <div class="mira-card">
+        <img src="https://i.imgur.com/placeholder.png" alt="Mira IA" id="miraImg" onerror="this.style.display='none'">
+        <div style="background: linear-gradient(135deg, #4c1d95, #7c3aed, #ec4899); height: 400px; display: flex; align-items: center; justify-content: center; font-size: 8rem;">🌸</div>
+        <div class="mira-status">
+          <div>
+            <div class="status-dot"></div>
+          </div>
+          <div>
+            <div class="status-texto">Mira IA</div>
+            <div class="status-sub">Jogando FutCraft ⚽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNÇÕES -->
+<section class="features" id="funcoes">
+  <h2 class="section-titulo">O que eu <span>sei fazer</span></h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⚽</span>
+      <div class="feature-titulo">Especialista em Futebol</div>
+      <p class="feature-desc">Sei tudo sobre times, jogadores, Copas do Mundo, campeonatos brasileiros e mundiais!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏗️</span>
+      <div class="feature-titulo">Mestre do Minecraft</div>
+      <p class="feature-desc">Receitas, dicas, estratégias e tudo que você precisa saber sobre Minecraft!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <div class="feature-titulo">Conversa Natural</div>
+      <p class="feature-desc">Falo de forma descontraída, com gírias brasileiras e muito humor!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧠</span>
+      <div class="feature-titulo">IA Inteligente</div>
+      <p class="feature-desc">Lembro do contexto da conversa e respondo qualquer pergunta!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌍</span>
+      <div class="feature-titulo">Multi-Servidor</div>
+      <p class="feature-desc">Funciono em qualquer servidor do Discord, basta me adicionar!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-titulo">Resposta Rápida</div>
+      <p class="feature-desc">Respondo em segundos, disponível 24 horas por dia, 7 dias por semana!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section id="premium">
+  <h2 class="section-titulo">Planos <span>Premium</span></h2>
+  <div class="premium-grid">
+    <div class="premium-card">
+      <div class="premium-nome">Gratuito</div>
+      <div class="premium-preco">R$0 <span>/mês</span></div>
+      <ul class="premium-lista">
+        <li>Conversa básica com a Mira</li>
+        <li>Perguntas sobre futebol</li>
+        <li>Dicas de Minecraft</li>
+        <li>Acesso em qualquer servidor</li>
+      </ul>
+      <a href="https://discord.com/oauth2/authorize?client_id=1497755923371004034&permissions=8&integration_type=0&scope=bot" class="btn-secondary" target="_blank" style="width: 100%; justify-content: center;">
+        Adicionar Grátis
+      </a>
+    </div>
+    <div class="premium-card destaque">
+      <div class="premium-badge">⭐ Em Breve</div>
+      <div class="premium-nome">Premium</div>
+      <div class="premium-preco">Em Breve <span></span></div>
+      <ul class="premium-lista">
+        <li>Tudo do plano gratuito</li>
+        <li>Respostas mais detalhadas</li>
+        <li>Canal exclusivo premium</li>
+        <li>Personalidade customizada</li>
+        <li>Suporte prioritário</li>
+      </ul>
+      <a href="#" class="btn-primary" style="width: 100%; justify-content: center; opacity: 0.6; cursor: not-allowed;">
+        Em Breve
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ADD BOT -->
+<section class="add-bot" id="adicionar">
+  <div class="add-bot-inner">
+    <h2>Pronta para entrar no <span style="background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">seu servidor?</span></h2>
+    <p>Me adicione agora e comece a conversar sobre futebol, Minecraft e muito mais! Sou completamente gratuita! 🌸</p>
+    <a href="https://discord.com/oauth2/authorize?client_id=1497755923371004034&permissions=8&integration_type=0&scope=bot" class="btn-primary" target="_blank" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+      ➕ Adicionar a Mira IA
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Feito com 💜 por <span>Pedro</span> para o <span>FutCraft</span> • Mira IA © 2026</p>
+</footer>
+
+<script>
+  // Partículas
+  const container = document.getElementById('particulas');
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'particula';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.width = p.style.height = (Math.random() * 4 + 1) + 'px';
+    p.style.opacity = Math.random() * 0.5 + 0.1;
+    const cores = ['#a855f7', '#ec4899', '#fbbf24', '#7c3aed'];
+    p.style.background = cores[Math.floor(Math.random() * cores.length)];
+    container.appendChild(p);
+  }
+
+  // Scroll suave
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
